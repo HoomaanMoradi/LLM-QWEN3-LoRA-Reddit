@@ -1,0 +1,7 @@
+.venv/
+artifacts/
+logs/
+*.log
+__pycache__/
+mlruns/
+*.egg-info/

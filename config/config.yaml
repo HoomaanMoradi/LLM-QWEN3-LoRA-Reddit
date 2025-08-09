@@ -1,0 +1,24 @@
+data_ingestion:
+  artifact_dir: "artifacts"
+
+llm:
+  enabled: true
+  model_name: "Qwen/Qwen3-0.6B"
+  dataset_name: "pinecone/reddit-qa"
+  max_length: 128
+  min_tokens: 2
+  save_dirname: "qwen3_0_6b"
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "fc1"]
+  training:
+    num_train_epochs: 10
+    learning_rate: 0.0005
+    logging_steps: 100
+    batch_size: 2
+    num_workers: 2
+    gradient_clip_val: 1.0
+    max_steps: -1
+
